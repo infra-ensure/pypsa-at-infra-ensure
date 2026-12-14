@@ -50,6 +50,15 @@ configfile: "config/plotting.at.yaml"
 # --- END: Block Maintained by PyPSA-AT ---
 
 
+# --- START: Block Maintained by Infra-Ensure ---
+# Infra-Ensure defaults, on top of the PyPSA-AT configuration.
+# Registered in infra_ensure/touchpoints.yaml.
+configfile: "config/infra-ensure/config.infra-ensure.yaml"
+
+
+# --- END: Block Maintained by Infra-Ensure ---
+
+
 migrate_deprecated_keys(config)
 validated = validate_config(config)
 normalize_config(config, validated)
@@ -195,6 +204,7 @@ include: "rules/pypsa-at/collect.smk"  # PyPSA-AT specific collect rules
 # --- START: Block Maintained by Infra-Ensure ---
 # Infra-Ensure rules extend PyPSA-AT and are included after it.
 # Registered in infra_ensure/touchpoints.yaml.
+include: "rules/infra-ensure/build_sector.smk"  # Infra-Ensure sector build rules and overrides
 include: "rules/infra-ensure/collect.smk"  # Infra-Ensure collect rules
 
 

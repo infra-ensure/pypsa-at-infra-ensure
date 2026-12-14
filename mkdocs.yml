@@ -24,6 +24,7 @@ nav:
   - Specification: infra-ensure/specification/index.md
   - How-to-Guides:
     - Historical Industry Production: infra-ensure/how-to-guides/industry-history.md
+    - Scale Industrial Production: infra-ensure/how-to-guides/industrial-production-scaling.md
 # --- END: Block Maintained by Infra-Ensure ---
 - Function Reference:
   - Modifications:

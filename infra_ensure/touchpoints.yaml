@@ -30,7 +30,7 @@ owned_paths:
 
 touchpoints:
 - path: Snakefile
-  reason: Include the Infra-Ensure rules after the PyPSA-AT rules
+  reason: Load the Infra-Ensure defaults and include the Infra-Ensure rules after PyPSA-AT
   upstream: none
 - path: pixi.toml
   reason: Infra-Ensure tasks (industry-history, check-at-compat)

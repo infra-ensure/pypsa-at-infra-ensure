@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 Infra-Ensure contributors
+#
+# SPDX-License-Identifier: MIT
+# For license information, see the LICENSE.txt file in the project root.
+
+# Sensitivity of the model to the Austrian industrial production. Overlays the
+# default stack with one run per scaling factor.
+#
+#   pixi run snakemake all_at -call --configfile=config/infra-ensure/config.industry-sensitivities.yaml
+
+run:
+  prefix: industrial-demand-sensitivities
+  name:
+  - Industry_0.6
+  - Industry_0.7
+  - Industry_0.8
+  - Industry_0.9
+  - Industry_1.0
+  - Industry_1.1
+  - Industry_1.2
+  - Industry_1.3
+  - Industry_1.4
+  - Industry_1.5
+  - Industry_1.6
+  scenarios:
+    enable: true
+    file: config/infra-ensure/scenarios.industry-sensitivities.yaml
+
+clustering:
+  administrative:
+    AT: 2 # 10 regions (NUTS 2)
+  temporal:
+    averaging: 24h
+
+# The Austrian EAG targets are disabled: with them, the model could not react
+# freely to the industrial demand.
+mods:
+  modify_nuts3_shapes: AT10DE5 # must match clustering.administrative.AT: 2
+  net_zero_electricity:
+    enable: false
+
+solving:
+  solver:
+    name: gurobi
+    options: gurobi-default
+  runtime: 4h
+  constraints:
+    limits_capacity_min:
+      Link:
+        H2 Electrolysis:
+          AT:
+            2030: 0
+            2040: 0
+            2050: 0
+    limits_volume_min:
+      solar:
+        AT:
+          2030: 0
+      wind:
+        AT:
+          2030: 0
+      hydro:
+        AT:
+          2030: 0
+      biomass:
+        AT:
+          2030: 0
