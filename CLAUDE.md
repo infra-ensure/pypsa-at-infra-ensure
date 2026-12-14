@@ -6,25 +6,6 @@ Grid Management AG).
 **Upstream lineage:** PyPSA-Eur → PyPSA-DE → **PyPSA-AT** (this repo)
 **Workflow engine:** Snakemake | **Package manager:** Pixi | **Python ≥ 3.12**
 
-<!-- --- START: Block Maintained by Infra-Ensure --- -->
-## Infra-Ensure Fork
-
-This repository is a soft-fork of PyPSA-AT for the Infra-Ensure project.
-In this fork PyPSA-AT files count as upstream as well:
-
-- New code goes to the Infra-Ensure folders: `infra_ensure/` (Python package),
-  `scripts/infra-ensure/`, `rules/infra-ensure/`, `config/infra-ensure/`,
-  `test/test_infra_ensure/`, `docs-at/infra-ensure/`, `CHANGELOG.infra-ensure.md`
-- Changes to any other file are touch points: register them in
-  `infra_ensure/touchpoints.yaml` and wrap them in
-  `--- START/END: Block Maintained by Infra-Ensure ---` markers
-- `pixi run check-at-compat` checks both against `upstream/main` (AGGM-AG/pypsa-at)
-- Changelog entries go to `CHANGELOG.infra-ensure.md`, not `CHANGELOG.AT.md`
-- `pixi run reset` and `snakemake purge` are disabled: results are kept and curated
-  manually. Never delete anything in `results/`
-- Details: `docs-at/infra-ensure/index.md`
-<!-- --- END: Block Maintained by Infra-Ensure --- -->
-
 ## Where to Work
 
 **AT-owned files — edit freely:**
@@ -358,3 +339,8 @@ To add or bump a dataset: add a row to `data/versions.csv` (both `primary` and
   orchestrator is invisible to `scripts/` until it is added to `__all__` there
 - Scripts under `scripts/pypsa-at/` live in a hyphenated directory (not a valid Python
   package name); `pytest.ini`'s `pythonpath` is what makes them importable in tests
+
+<!-- --- START: Block Maintained by Infra-Ensure --- -->
+<!-- rules of the Infra-Ensure fork; they win for work in this repository -->
+@CLAUDE.infra-ensure.md
+<!-- --- END: Block Maintained by Infra-Ensure --- -->

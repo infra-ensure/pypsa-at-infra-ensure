@@ -194,7 +194,6 @@ include: "rules/pypsa-at/solve.smk"  # PyPSA-AT specific solve rule extensions
 include: "rules/pypsa-at/collect.smk"  # PyPSA-AT specific collect rules
 # --- START: Block Maintained by Infra-Ensure ---
 # Infra-Ensure rules extend PyPSA-AT and are included after it.
-# Registered in infra_ensure/touchpoints.yaml.
 include: "rules/infra-ensure/collect.smk"  # Infra-Ensure collect rules
 
 
