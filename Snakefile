@@ -45,18 +45,15 @@ if Path("config/config.yaml").exists() and yaml.safe_load(
 configfile: "config/config.de.yaml"
 configfile: "config/config.at.yaml"
 configfile: "config/plotting.at.yaml"
-
-
-# --- END: Block Maintained by PyPSA-AT ---
-
-
 # --- START: Block Maintained by Infra-Ensure ---
-# Infra-Ensure defaults, on top of the PyPSA-AT configuration.
-# Registered in infra_ensure/touchpoints.yaml.
-configfile: "config/infra-ensure/config.infra-ensure.yaml"
+# Infra-Ensure defaults, on top of the PyPSA-AT configuration
+configfile: "config/config.infra-ensure.yaml"
 
 
 # --- END: Block Maintained by Infra-Ensure ---
+
+
+# --- END: Block Maintained by PyPSA-AT ---
 
 
 migrate_deprecated_keys(config)
@@ -203,7 +200,6 @@ include: "rules/pypsa-at/solve.smk"  # PyPSA-AT specific solve rule extensions
 include: "rules/pypsa-at/collect.smk"  # PyPSA-AT specific collect rules
 # --- START: Block Maintained by Infra-Ensure ---
 # Infra-Ensure rules extend PyPSA-AT and are included after it.
-# Registered in infra_ensure/touchpoints.yaml.
 include: "rules/infra-ensure/build_sector.smk"  # Infra-Ensure sector build rules and overrides
 include: "rules/infra-ensure/collect.smk"  # Infra-Ensure collect rules
 
@@ -251,6 +247,11 @@ rule create_scenarios:
 rule purge:
     run:
         import builtins
+
+        # --- START: Block Maintained by Infra-Ensure ---
+        # Disabled: results are kept and curated manually.
+        raise Exception("purge is disabled: results are curated manually.")
+        # --- END: Block Maintained by Infra-Ensure ---
 
         do_purge = builtins.input(
             "Do you really want to delete all generated files?\n"

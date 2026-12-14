@@ -26,7 +26,7 @@ def scale_industrial_production(
     production
         Industrial production in kt/a per subsector, indexed by country code.
     params
-        The ``infra_ensure.industrial_production_scaling`` config section with
+        The ``mods.infra_ensure.industrial_production_scaling`` config section with
         the keys ``enable``, ``start_year`` and ``factors`` (country code to
         multiplier).
     year

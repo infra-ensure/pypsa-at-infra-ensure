@@ -2,12 +2,12 @@
 #
 # SPDX-License-Identifier: MIT
 # For license information, see the LICENSE.txt file in the project root.
-"""Unit tests for infra_ensure/industry.py."""
+"""Unit tests for mods/infra_ensure/industry.py."""
 
 import pandas as pd
 import pytest
 
-from infra_ensure import scale_industrial_production
+from mods.infra_ensure import scale_industrial_production
 
 
 @pytest.fixture

@@ -28,7 +28,7 @@ rule scale_industrial_production:
         mem_mb=1000,
     params:
         industrial_production_scaling=config_provider(
-            "infra_ensure", "industrial_production_scaling"
+            "mods", "infra_ensure", "industrial_production_scaling"
         ),
     message:
         "Scaling the industrial production for {wildcards.horizon} planning horizon"

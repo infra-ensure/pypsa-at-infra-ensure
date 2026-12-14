@@ -7,7 +7,7 @@
 import pandas as pd
 from snakemake.script import Snakemake
 
-from infra_ensure import scale_industrial_production
+from mods.infra_ensure import scale_industrial_production
 from scripts._helpers import configure_logging, mock_snakemake, set_scenario_config
 
 

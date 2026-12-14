@@ -10,8 +10,8 @@ pixi run industry-history
 ```
 
 The task runs `snakemake industry_history` with the overlay
-`config/infra-ensure/config.industry-history.yaml`. The overlay defines one scenario per
-year in `config/infra-ensure/scenarios.industry-history.yaml`. Each scenario sets
+`config/config.industry-history.yaml`. The overlay defines one scenario per
+year in `config/scenarios.industry-history.yaml`. Each scenario sets
 `industry.reference_year`. A run takes about 8 minutes when the input data has
 already been retrieved.
 
@@ -52,18 +52,21 @@ the year. They are built once per folder because `shared_resources.policy` is
 - **Ammonia production** (USGS) covers 2019–2023. Earlier years use the 2019
   values.
 
-!!! warning "Upstream bug in the ammonia year range"
-    `separate_basic_chemicals` in `scripts/build_industrial_production_per_country.py`
-    clamps the reference year to 2018–2022. That range is hardcoded. It belongs to
-    the older USGS file. The retrieved dataset (`nitrogen_statistics` 2023 in
-    `data/versions.csv`) holds 2019–2023. The bug comes from PyPSA-Eur and is
-    still there upstream. Without a fix:
-
-    - Reference years up to 2018 fail with a `KeyError` (there is no 2018 column).
-    - Reference year 2023 silently uses the 2022 values.
-
-    Infra-Ensure fixes it with an Infra-Ensure block in the upstream script (see `infra_ensure/touchpoints.yaml`). The block
-    clamps to the years in the file. The fix should also go to PyPSA-Eur.
+> [!WARNING]
+> **Upstream bug in the ammonia year range**
+>
+> `separate_basic_chemicals` in `scripts/build_industrial_production_per_country.py`
+> clamps the reference year to 2018–2022. That range is hardcoded. It belongs to
+> the older USGS file. The retrieved dataset (`nitrogen_statistics` 2023 in
+> `data/versions.csv`) holds 2019–2023. The bug comes from PyPSA-Eur and is
+> still there upstream. Without a fix:
+>
+> - Reference years up to 2018 fail with a `KeyError` (there is no 2018 column).
+> - Reference year 2023 silently uses the 2022 values.
+>
+> Infra-Ensure fixes it with a hook in the upstream script (see the hook table in
+> `CLAUDE.infra-ensure.md`). The hook clamps to the years in the file. The fix should
+> also go to PyPSA-Eur.
 
 To add a year, add a scenario `IND{year}` to
-`config/infra-ensure/scenarios.industry-history.yaml`.
+`config/scenarios.industry-history.yaml`.

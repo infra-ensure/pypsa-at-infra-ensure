@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 Infra-Ensure contributors
+#
+# SPDX-License-Identifier: MIT
+# For license information, see the LICENSE.txt file in the project root.
+
+# Austrian industrial production from 2030 on, scaled from 0.6 to 1.6 in steps of 0.1, for
+# config/config.industry-sensitivities.yaml. Industry_1.0 is the reference.
+
+Industry_0.6:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 0.6
+
+Industry_0.7:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 0.7
+
+Industry_0.8:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 0.8
+
+Industry_0.9:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 0.9
+
+Industry_1.0:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.0
+
+Industry_1.1:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.1
+
+Industry_1.2:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.2
+
+Industry_1.3:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.3
+
+Industry_1.4:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.4
+
+Industry_1.5:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.5
+
+Industry_1.6:
+  mods:
+    infra_ensure:
+      industrial_production_scaling:
+        factors:
+          AT: 1.6

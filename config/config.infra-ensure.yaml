@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Infra-Ensure contributors
+#
+# SPDX-License-Identifier: MIT
+# For license information, see the LICENSE.txt file in the project root.
+
+# Infra-Ensure defaults, loaded after the PyPSA-AT configuration.
+
+mods:
+  infra_ensure:
+    # Scale the industrial production, and with it energy demand and process
+    # emissions of industry, per country.
+    # See docs-infra-ensure/how-to-guides/industrial-production-scaling.md.
+    industrial_production_scaling:
+      enable: true
+      start_year: 2030 # 2025 keeps the demand calibrated with the Nutzenergieanalyse (NEA)
+      factors: {} # country code -> multiplier, e.g. AT: 1.2

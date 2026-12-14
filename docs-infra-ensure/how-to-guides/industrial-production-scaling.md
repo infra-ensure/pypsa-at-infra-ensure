@@ -1,19 +1,20 @@
 # Scale Industrial Production
 
-`infra_ensure.industrial_production_scaling` multiplies the industrial production of
+`mods.infra_ensure.industrial_production_scaling` multiplies the industrial production of
 selected countries by a factor. Energy demand and process emissions of industry change by
 the same factor.
 
 ```yaml
-infra_ensure:
-  industrial_production_scaling:
-    enable: true
-    start_year: 2030
-    factors:
-      AT: 1.2
+mods:
+  infra_ensure:
+    industrial_production_scaling:
+      enable: true
+      start_year: 2030
+      factors:
+        AT: 1.2
 ```
 
-The defaults in `config/infra-ensure/config.infra-ensure.yaml` contain no factors, so
+The defaults in `config/config.infra-ensure.yaml` contain no factors, so
 the model is unchanged.
 
 ## Run the sensitivity
@@ -21,7 +22,7 @@ the model is unchanged.
 One run per factor from 0.6 to 1.6 for Austria, at NUTS 2 and 24h resolution:
 
 ```bash
-pixi run snakemake all_at -call --configfile=config/infra-ensure/config.industry-sensitivities.yaml
+pixi run snakemake all_at -call --configfile=config/config.industry-sensitivities.yaml
 ```
 
 ## Where the factor is applied

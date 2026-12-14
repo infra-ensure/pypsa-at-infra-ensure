@@ -6,7 +6,7 @@
 # Sensitivity of the model to the Austrian industrial production. Overlays the
 # default stack with one run per scaling factor.
 #
-#   pixi run snakemake all_at -call --configfile=config/infra-ensure/config.industry-sensitivities.yaml
+#   pixi run snakemake all_at -call --configfile=config/config.industry-sensitivities.yaml
 
 run:
   prefix: industrial-demand-sensitivities
@@ -24,7 +24,7 @@ run:
   - Industry_1.6
   scenarios:
     enable: true
-    file: config/infra-ensure/scenarios.industry-sensitivities.yaml
+    file: config/scenarios.industry-sensitivities.yaml
 
 clustering:
   administrative:
