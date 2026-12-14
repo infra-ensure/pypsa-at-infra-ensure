@@ -9,7 +9,7 @@ Infra-Ensure collection rules.
 
 def industry_history_inputs(w):
     """
-    Per-year industry files for config/infra-ensure/config.industry-history.yaml.
+    Per-year industry files for config/config.industry-history.yaml.
 
     Each scenario sets industry.reference_year; that year is also used as
     {horizon}. Scenarios without it (e.g. the default stack) are skipped.
