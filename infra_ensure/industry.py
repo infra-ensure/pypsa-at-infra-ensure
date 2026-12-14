@@ -11,13 +11,15 @@ import pandas as pd
 logger = getLogger(__name__)
 
 
-def scale_industrial_production(production: pd.DataFrame, params: dict) -> pd.DataFrame:
+def scale_industrial_production(
+    production: pd.DataFrame, params: dict, year: int
+) -> pd.DataFrame:
     """
-    Scale the historical industrial production of selected countries.
+    Scale the industrial production of selected countries in one planning horizon.
 
-    Applied after the production per country is assembled and before "Basic
-    chemicals" is split into ammonia, HVC, chlorine and methanol. Ammonia comes
-    from a separate dataset and is therefore not scaled.
+    Applied to the production per country and horizon, after the energy
+    intensities are computed from the unscaled production. Energy demand and
+    process emissions therefore change by the same factor as the production.
 
     Parameters
     ----------
@@ -25,7 +27,10 @@ def scale_industrial_production(production: pd.DataFrame, params: dict) -> pd.Da
         Industrial production in kt/a per subsector, indexed by country code.
     params
         The ``infra_ensure.industrial_production_scaling`` config section with
-        the keys ``enable`` and ``factors`` (country code to multiplier).
+        the keys ``enable``, ``start_year`` and ``factors`` (country code to
+        multiplier).
+    year
+        The planning horizon. Horizons before ``start_year`` are not scaled.
 
     Returns
     -------
@@ -33,7 +38,7 @@ def scale_industrial_production(production: pd.DataFrame, params: dict) -> pd.Da
         A scaled copy of ``production``. The input is not modified.
     """
     result = production.copy()
-    if not params["enable"]:
+    if not params["enable"] or year < params["start_year"]:
         return result
 
     for country, factor in params["factors"].items():
@@ -44,6 +49,8 @@ def scale_industrial_production(production: pd.DataFrame, params: dict) -> pd.Da
             )
             continue
         result.loc[country] *= factor
-        logger.info(f"Scaled industrial production of {country} by factor {factor}.")
+        logger.info(
+            f"Scaled industrial production of {country} in {year} by factor {factor}."
+        )
 
     return result

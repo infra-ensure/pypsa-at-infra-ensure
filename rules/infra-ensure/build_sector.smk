@@ -7,29 +7,47 @@ Infra-Ensure sector build rules.
 """
 
 
-# Replaces build_industrial_production_per_country to scale the production of the
-# countries in infra_ensure.industrial_production_scaling.factors.
+# Scales the production after the energy intensities are computed. Scaling the
+# historical production instead would cancel out, because the intensities are
+# energy demand (not scaled) per production (scaled).
 rule scale_industrial_production:
     input:
-        **rules.build_industrial_production_per_country.input,
+        production=resources(
+            "industrial_production_per_country_tomorrow_{horizon}-modified.csv"
+        ),
     output:
-        **rules.build_industrial_production_per_country.output,
+        production=resources(
+            "industrial_production_per_country_tomorrow_{horizon}-scaled.csv"
+        ),
     log:
-        logs("scale_industrial_production.log"),
+        logs("scale_industrial_production_{horizon}.log"),
     benchmark:
-        benchmarks("scale_industrial_production")
-    threads: 8
+        benchmarks("scale_industrial_production_{horizon}")
+    threads: 1
     resources:
-        mem_mb=16000,
+        mem_mb=1000,
     params:
-        **rules.build_industrial_production_per_country.params,
         industrial_production_scaling=config_provider(
             "infra_ensure", "industrial_production_scaling"
         ),
     message:
-        "Building the industrial production per country, scaled for configured countries"
+        "Scaling the industrial production for {wildcards.horizon} planning horizon"
     script:
         scripts("infra-ensure/scale_industrial_production.py")
 
 
-ruleorder: scale_industrial_production > build_industrial_production_per_country
+# build_industrial_production_per_node: distribute the scaled production.
+use rule build_industrial_production_per_node_de as build_industrial_production_per_node_infra_ensure with:
+    input:
+        **{
+            **rules.build_industrial_production_per_node_de.input,
+            "industrial_production_per_country_tomorrow": rules.scale_industrial_production.output[
+                "production"
+            ],
+        },
+
+
+ruleorder:
+    build_industrial_production_per_node_infra_ensure
+    > build_industrial_production_per_node_de
+    > build_industrial_production_per_node

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 # For license information, see the LICENSE.txt file in the project root.
 
-# Austrian industrial production scaled from 0.6 to 1.6 in steps of 0.1, for
+# Austrian industrial production from 2030 on, scaled from 0.6 to 1.6 in steps of 0.1, for
 # config/infra-ensure/config.industry-sensitivities.yaml. Industry_1.0 is the reference.
 
 Industry_0.6:

@@ -19,7 +19,7 @@ def production() -> pd.DataFrame:
 
 def test_scales_configured_country_only(production):
     result = scale_industrial_production(
-        production, {"enable": True, "factors": {"AT": 0.95}}
+        production, {"enable": True, "start_year": 2030, "factors": {"AT": 0.95}}, 2030
     )
 
     assert result.loc["AT"].tolist() == [95.0, 9.5]
@@ -29,17 +29,19 @@ def test_scales_configured_country_only(production):
 @pytest.mark.parametrize(
     "params",
     [
-        {"enable": False, "factors": {"AT": 0.5}},
-        {"enable": True, "factors": {}},
+        {"enable": False, "start_year": 2030, "factors": {"AT": 0.5}},
+        {"enable": True, "start_year": 2030, "factors": {}},
     ],
 )
 def test_passes_through(production, params):
-    assert scale_industrial_production(production, params).compare(production).empty
+    assert (
+        scale_industrial_production(production, params, 2030).compare(production).empty
+    )
 
 
 def test_unknown_country_warns_and_is_skipped(production, caplog):
     result = scale_industrial_production(
-        production, {"enable": True, "factors": {"FR": 0.5}}
+        production, {"enable": True, "start_year": 2030, "factors": {"FR": 0.5}}, 2030
     )
 
     assert result.compare(production).empty
@@ -49,6 +51,19 @@ def test_unknown_country_warns_and_is_skipped(production, caplog):
 def test_input_is_not_modified(production):
     original = production.copy()
 
-    scale_industrial_production(production, {"enable": True, "factors": {"AT": 2.0}})
+    scale_industrial_production(
+        production, {"enable": True, "start_year": 2030, "factors": {"AT": 2.0}}, 2030
+    )
 
     assert production.compare(original).empty
+
+
+def test_horizons_before_start_year_are_not_scaled(production):
+    params = {"enable": True, "start_year": 2030, "factors": {"AT": 2.0}}
+
+    assert (
+        scale_industrial_production(production, params, 2025).compare(production).empty
+    )
+    assert (
+        scale_industrial_production(production, params, 2040).loc["AT", "Cement"] == 200
+    )
