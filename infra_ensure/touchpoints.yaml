@@ -30,10 +30,10 @@ owned_paths:
 
 touchpoints:
 - path: Snakefile
-  reason: Include the Infra-Ensure rules after the PyPSA-AT rules
+  reason: Include the Infra-Ensure rules after the PyPSA-AT rules; disable purge, which deletes results
   upstream: none
 - path: pixi.toml
-  reason: Infra-Ensure tasks (industry-history, check-at-compat)
+  reason: Infra-Ensure tasks (industry-history, check-at-compat); disable reset, which deletes results
   upstream: none
 - path: mkdocs.yml
   reason: Infra-Ensure section in the documentation navigation

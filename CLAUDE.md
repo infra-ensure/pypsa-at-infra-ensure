@@ -20,6 +20,8 @@ In this fork PyPSA-AT files count as upstream as well:
   `--- START/END: Block Maintained by Infra-Ensure ---` markers
 - `pixi run check-at-compat` checks both against `upstream/main` (AGGM-AG/pypsa-at)
 - Changelog entries go to `CHANGELOG.infra-ensure.md`, not `CHANGELOG.AT.md`
+- `pixi run reset` and `snakemake purge` are disabled: results are kept and curated
+  manually. Never delete anything in `results/`
 - Details: `docs-at/infra-ensure/index.md`
 <!-- --- END: Block Maintained by Infra-Ensure --- -->
 
