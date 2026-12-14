@@ -81,7 +81,7 @@ if __name__ == "__main__":
         )
         # --- START: Block Maintained by Infra-Ensure ---
         # The Ariadne database starts in 2025. Historical reference years (see
-        # config/infra-ensure/config.industry-history.yaml) have no FORECAST values, so the
+        # config/config.industry-history.yaml) have no FORECAST values, so the
         # production is passed through unchanged instead of raising a KeyError.
         if year not in ariadne.columns:
             logger.warning(

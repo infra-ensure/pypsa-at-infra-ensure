@@ -5,7 +5,9 @@
 """
 Infra-Ensure extensions of PyPSA-AT: industry elements and model coupling.
 
-Orchestrators are re-exported here, like in ``mods/__init__.py``.
+Orchestrators are re-exported here; ``mods/__init__.py`` stays untouched.
 """
 
-__all__: list[str] = []
+from mods.infra_ensure.industry import scale_industrial_production
+
+__all__ = ["scale_industrial_production"]
